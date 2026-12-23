@@ -1,0 +1,23 @@
+# 機密設定：不要上傳 LINE token / secret
+.env
+*.env
+
+# 本機匯出的含 token 流程檔（倉庫內只放去機密的 node-red/flows.json）
+flows_cred.json
+*_cred.json
+flows.local.json
+
+# 資料庫與測試資料
+*.db
+*.sqlite
+
+# Python 環境與快取
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# 編輯器與系統檔
+.vscode/
+.DS_Store
+Thumbs.db
