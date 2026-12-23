@@ -1,0 +1,5 @@
+# Python 套件（在 Raspberry Pi 的虛擬環境中安裝）
+paho-mqtt>=2.0
+adafruit-circuitpython-dht
+
+# gpiozero 在 Raspberry Pi OS 已內建，若沒有可執行：sudo apt install python3-gpiozero

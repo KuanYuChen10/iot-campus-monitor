@@ -1,0 +1,1031 @@
+[
+    {
+        "id": "658f66d55d64dd60",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": [
+            {
+                "name": "LINE_TOKEN",
+                "value": "YOUR_LINE_CHANNEL_ACCESS_TOKEN",
+                "type": "str"
+            },
+            {
+                "name": "LINE_USER_ID",
+                "value": "YOUR_LINE_USER_ID",
+                "type": "str"
+            }
+        ]
+    },
+    {
+        "id": "b2b57d3242060ced",
+        "type": "mqtt in",
+        "z": "658f66d55d64dd60",
+        "name": "",
+        "topic": "campus/dht11",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "b27a673667374d73",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 110,
+        "y": 240,
+        "wires": [
+            [
+                "685e3f847af792ff",
+                "12aa3197a355a084",
+                "c85a6318b4e6cf04"
+            ]
+        ]
+    },
+    {
+        "id": "4b63b6214c3b3ed9",
+        "type": "mqtt in",
+        "z": "658f66d55d64dd60",
+        "name": "",
+        "topic": "campus/ultrasonic",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "b27a673667374d73",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 360,
+        "wires": [
+            [
+                "71cd1f16e90f6f44",
+                "0270dbd8dfbc1e13"
+            ]
+        ]
+    },
+    {
+        "id": "685e3f847af792ff",
+        "type": "change",
+        "z": "658f66d55d64dd60",
+        "name": "取溫度",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.temp",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 310,
+        "y": 200,
+        "wires": [
+            [
+                "52b447b152eef8ea"
+            ]
+        ]
+    },
+    {
+        "id": "52b447b152eef8ea",
+        "type": "ui-gauge",
+        "z": "658f66d55d64dd60",
+        "name": "溫度",
+        "group": "a9019ca108bbb025",
+        "order": 3,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "溫度",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "28",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "32",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "50",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 370,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "efcf3cbd9906bbdb",
+        "type": "ui-gauge",
+        "z": "658f66d55d64dd60",
+        "name": "濕度",
+        "group": "a9019ca108bbb025",
+        "order": 4,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "濕度",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "70",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "85",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 490,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "12aa3197a355a084",
+        "type": "change",
+        "z": "658f66d55d64dd60",
+        "name": "取濕度",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.hum",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 290,
+        "y": 300,
+        "wires": [
+            [
+                "efcf3cbd9906bbdb"
+            ]
+        ]
+    },
+    {
+        "id": "71cd1f16e90f6f44",
+        "type": "change",
+        "z": "658f66d55d64dd60",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.distance",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 360,
+        "y": 360,
+        "wires": [
+            [
+                "e09f94f1ead50e8d"
+            ]
+        ]
+    },
+    {
+        "id": "e09f94f1ead50e8d",
+        "type": "ui-text",
+        "z": "658f66d55d64dd60",
+        "group": "a9019ca108bbb025",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "距離",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 530,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "c85a6318b4e6cf04",
+        "type": "function",
+        "z": "658f66d55d64dd60",
+        "name": "判斷超標",
+        "func": "// 溫度門檻（°C）：超過就算異常\nconst TEMP_LIMIT = 28;\n// 濕度門檻（%）：超過就算異常\nconst HUM_LIMIT = 85;\n// 冷卻時間（毫秒）：同一種異常在這段時間內只通知一次（10 分鐘）\nconst COOLDOWN = 600000;\n\n// 取出這次收到的溫度\nconst temp = msg.payload.temp;\n// 取出這次收到的濕度\nconst hum = msg.payload.hum;\n// 取得現在的時間（毫秒）\nconst now = Date.now();\n// 把最新的溫濕度存進流程記憶，讓其他節點（例如判斷靠近）也能讀到\nflow.set('latest', { temp: temp, hum: hum });\n\n// 判斷溫度是否超標\nconst tempBad = temp > TEMP_LIMIT;\n// 判斷濕度是否超標\nconst humBad = hum > HUM_LIMIT;\n// 溫度或濕度只要有一個超標，這筆資料就標記為異常（給資料庫記錄用）\nconst isAlert = tempBad || humBad;\n\n// 讀出上次發「溫度」通知的時間，沒有的話當作 0\nconst lastTempAlert = context.get('lastTempAlert') || 0;\n// 讀出上次發「濕度」通知的時間，沒有的話當作 0\nconst lastHumAlert = context.get('lastHumAlert') || 0;\n\n// 準備輸出 1 的訊息：每筆資料都會送出，之後給 SQLite 記錄用，alert 為 1 表示超標\nconst record = { payload: { temp: temp, hum: hum, alert: isAlert ? 1 : 0 } };\n\n// 輸出 2 先預設為空，代表不發通知\nlet notify = null;\n\n// 溫度超標，而且溫度的冷卻時間已過，這次要通知溫度\nconst tempDue = tempBad && (now - lastTempAlert) > COOLDOWN;\n// 濕度超標，而且濕度的冷卻時間已過，這次要通知濕度\nconst humDue = humBad && (now - lastHumAlert) > COOLDOWN;\n\n// 只要有一種異常需要通知\nif (tempDue || humDue) {\n    // 準備一個空清單，放這次要通知的原因\n    const reasons = [];\n    // 準備一個空清單，放建議\n    const advice = [];\n    // 需要通知溫度：記下溫度的通知時間，並加入原因和建議\n    if (tempDue) { context.set('lastTempAlert', now); reasons.push('溫度過高'); advice.push('開冷氣'); }\n    // 需要通知濕度：記下濕度的通知時間，並加入原因和建議\n    if (humDue) { context.set('lastHumAlert', now); reasons.push('濕度過高'); advice.push('開除濕'); }\n    // 取得現在的台灣時間，格式像 11:43:12\n    const timeStr = new Date().toLocaleTimeString('zh-TW', { hour12: false, timeZone: 'Asia/Taipei' });\n    // 組成要發送的訊息，用換行排版\n    notify = { payload: `【實驗室環境異常】\\n原因：${reasons.join('、')}\\n目前：溫度 ${temp}°C、濕度 ${hum}%\\n時間：${timeStr}\\n建議：${advice.join('或')}` };\n}\n\n// 回傳兩個輸出：第一個給記錄，第二個給 LINE（null 的話 Node-RED 不會送出任何東西）\nreturn [record, notify];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 100,
+        "wires": [
+            [
+                "8e80382ee0c389d5",
+                "7437ead6f324cd51"
+            ],
+            [
+                "a8496755d7758a9c",
+                "069d6c2a3b2adc7b"
+            ]
+        ]
+    },
+    {
+        "id": "8e80382ee0c389d5",
+        "type": "debug",
+        "z": "658f66d55d64dd60",
+        "name": "記錄",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 530,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "a8496755d7758a9c",
+        "type": "debug",
+        "z": "658f66d55d64dd60",
+        "name": "通知",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 530,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "a4f076ef8094f550",
+        "type": "inject",
+        "z": "658f66d55d64dd60",
+        "name": "建表 sensor_log",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "CREATE TABLE IF NOT EXISTS sensor_log (id INTEGER PRIMARY KEY AUTOINCREMENT, time TEXT, temp REAL, hum REAL, alert INTEGER)",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 520,
+        "wires": [
+            [
+                "9ce920c71c98e704"
+            ]
+        ]
+    },
+    {
+        "id": "9ce920c71c98e704",
+        "type": "sqlite",
+        "z": "658f66d55d64dd60",
+        "mydb": "efd6dbf50f1957ae",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "",
+        "x": 490,
+        "y": 520,
+        "wires": [
+            [
+                "336ae3c01cc7e879"
+            ]
+        ]
+    },
+    {
+        "id": "336ae3c01cc7e879",
+        "type": "debug",
+        "z": "658f66d55d64dd60",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 780,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "7437ead6f324cd51",
+        "type": "function",
+        "z": "658f66d55d64dd60",
+        "name": "準備寫入",
+        "func": "// 寫入間隔（毫秒）：每 10 秒才寫一筆，避免資料庫太快變大\nconst INTERVAL = 10000;\n// 取得現在的時間（毫秒）\nconst now = Date.now();\n// 從節點記憶讀出上次寫入的時間，沒有的話當作 0\nconst lastWrite = context.get('lastWrite') || 0;\n\n// 如果還沒到寫入間隔，而且這筆不是異常，就不寫入\nif ((now - lastWrite) < INTERVAL && msg.payload.alert === 0) {\n    // 回傳 null，代表這筆資料到此為止，不會往下傳\n    return null;\n}\n\n// 記下這次寫入的時間\ncontext.set('lastWrite', now);\n\n// 把現在時間轉成台灣時間的文字，格式像 2026-12-22 15:01:23\nconst timeText = new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Taipei' });\n\n// 準備 SQL 要用的參數，名稱要和 SQL 裡的 $time、$temp 等對應\nmsg.params = {\n    // 時間\n    $time: timeText,\n    // 溫度\n    $temp: msg.payload.temp,\n    // 濕度\n    $hum: msg.payload.hum,\n    // 是否異常（0 或 1）\n    $alert: msg.payload.alert\n};\n\n// 把 msg 往下傳給 SQLite 節點\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 20,
+        "wires": [
+            [
+                "5dc817128990ef69"
+            ]
+        ]
+    },
+    {
+        "id": "5dc817128990ef69",
+        "type": "sqlite",
+        "z": "658f66d55d64dd60",
+        "mydb": "efd6dbf50f1957ae",
+        "sqlquery": "prepared",
+        "sql": "INSERT INTO sensor_log (time, temp, hum, alert) VALUES ($time, $temp, $hum, $alert)",
+        "name": "",
+        "x": 850,
+        "y": 20,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5d94437e186b511e",
+        "type": "inject",
+        "z": "658f66d55d64dd60",
+        "name": "查詢 sensor_log",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "SELECT * FROM sensor_log ORDER BY id DESC LIMIT 5",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 580,
+        "wires": [
+            [
+                "7d4f2dd679304754"
+            ]
+        ]
+    },
+    {
+        "id": "7d4f2dd679304754",
+        "type": "sqlite",
+        "z": "658f66d55d64dd60",
+        "mydb": "efd6dbf50f1957ae",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "",
+        "x": 490,
+        "y": 580,
+        "wires": [
+            [
+                "bd934018d29ad96d"
+            ]
+        ]
+    },
+    {
+        "id": "bd934018d29ad96d",
+        "type": "debug",
+        "z": "658f66d55d64dd60",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 780,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "069d6c2a3b2adc7b",
+        "type": "function",
+        "z": "658f66d55d64dd60",
+        "name": "組LINE訊息",
+        "func": "// 從流程環境變數讀出 LINE 的 channel access token\nconst token = env.get('LINE_TOKEN');\n// 從流程環境變數讀出要接收通知的 user ID\nconst userId = env.get('LINE_USER_ID');\n\n// 設定 HTTP 標頭\nmsg.headers = {\n    // 驗證身分：Bearer 後面要有一個空格，再接 token\n    'Authorization': 'Bearer ' + token,\n    // 告訴 LINE 我們送出的內容是 JSON\n    'Content-Type': 'application/json'\n};\n\n// 組出要送給 LINE 的內容\nmsg.payload = {\n    // 收訊者的 user ID\n    to: userId,\n    // 訊息陣列，這裡只放一則文字訊息\n    messages: [\n        // 文字內容取自上一個節點傳來的 msg.payload\n        { type: 'text', text: String(msg.payload) }\n    ]\n};\n\n// 把 msg 往下傳給 http request 節點\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 550,
+        "y": 240,
+        "wires": [
+            [
+                "3584aaf954d04f96"
+            ]
+        ]
+    },
+    {
+        "id": "3584aaf954d04f96",
+        "type": "http request",
+        "z": "658f66d55d64dd60",
+        "name": "",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://api.line.me/v2/bot/message/push",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 720,
+        "y": 240,
+        "wires": [
+            [
+                "e6806d07c6c66452"
+            ]
+        ]
+    },
+    {
+        "id": "67928612debd4df3",
+        "type": "inject",
+        "z": "658f66d55d64dd60",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "LINE 測試",
+        "payloadType": "str",
+        "x": 360,
+        "y": 240,
+        "wires": [
+            [
+                "069d6c2a3b2adc7b"
+            ]
+        ]
+    },
+    {
+        "id": "e6806d07c6c66452",
+        "type": "debug",
+        "z": "658f66d55d64dd60",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 900,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "cb769ed63853df83",
+        "type": "inject",
+        "z": "658f66d55d64dd60",
+        "name": "建表 approach_log",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "CREATE TABLE IF NOT EXISTS approach_log (id INTEGER PRIMARY KEY AUTOINCREMENT, time TEXT, distance REAL)",
+        "payload": "",
+        "payloadType": "date",
+        "x": 150,
+        "y": 640,
+        "wires": [
+            [
+                "bf64a89c52b38029"
+            ]
+        ]
+    },
+    {
+        "id": "bf64a89c52b38029",
+        "type": "sqlite",
+        "z": "658f66d55d64dd60",
+        "mydb": "efd6dbf50f1957ae",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "",
+        "x": 490,
+        "y": 640,
+        "wires": [
+            [
+                "13792105554660d6"
+            ]
+        ]
+    },
+    {
+        "id": "13792105554660d6",
+        "type": "debug",
+        "z": "658f66d55d64dd60",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 780,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "0270dbd8dfbc1e13",
+        "type": "function",
+        "z": "658f66d55d64dd60",
+        "name": "判斷靠近",
+        "func": "// 判定「有人靠近」的距離門檻（公分）\nconst NEAR_LIMIT = 80;\n// 判定「已經離開」的距離（公分）\nconst LEAVE_LIMIT = 100;\n// 需要連續幾筆都小於門檻才算靠近，用來濾掉單筆雜訊\nconst CONFIRM_COUNT = 2;\n// 兩次靠近事件之間至少間隔的時間（毫秒），避免重複記錄\nconst MIN_GAP = 5000;\n// 兩次 LINE 通知之間至少間隔的時間（毫秒），避免洗版與用光每月額度\nconst NOTIFY_GAP = 60000;\n\n// 取出這次量到的距離\nconst distance = msg.payload.distance;\n// 取得現在的時間（毫秒）\nconst now = Date.now();\n// 從節點記憶讀出目前是不是「靠近中」，還沒有記錄時會是 undefined\nconst isNear = context.get('isNear');\n// 從節點記憶讀出上次記錄事件的時間，沒有的話當作 0\nconst lastEvent = context.get('lastEvent') || 0;\n// 從節點記憶讀出上次發 LINE 通知的時間，沒有的話當作 0\nconst lastNotify = context.get('lastNotify') || 0;\n// 從節點記憶讀出目前連續小於門檻的筆數，沒有的話當作 0\nlet nearCount = context.get('nearCount') || 0;\n\n// 如果是部署或重啟後的第一筆資料\nif (isNear === undefined) {\n    // 只記下目前的狀態，不產生事件\n    context.set('isNear', distance < NEAR_LIMIT);\n    // 連續筆數歸零\n    context.set('nearCount', 0);\n    // 這筆資料到此為止\n    return null;\n}\n\n// 如果這筆距離小於門檻，連續筆數加 1；否則歸零\nnearCount = distance < NEAR_LIMIT ? nearCount + 1 : 0;\n// 把最新的連續筆數存回記憶\ncontext.set('nearCount', nearCount);\n\n// 如果還沒在靠近狀態、連續筆數已達標，而且距離上次事件已超過最小間隔\nif (!isNear && nearCount >= CONFIRM_COUNT && (now - lastEvent) > MIN_GAP) {\n    // 記下現在進入靠近狀態\n    context.set('isNear', true);\n    // 記下這次事件的時間\n    context.set('lastEvent', now);\n\n    // 準備寫入資料庫的訊息（輸出 1），params 名稱要對應 SQL 的 $time、$distance\n    const record = {\n        params: {\n            // 事件發生的台灣時間\n            $time: new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Taipei' }),\n            // 當下的距離（公分）\n            $distance: distance\n        }\n    };\n\n    // LINE 通知先預設為空（輸出 2）\n    let notify = null;\n    // 如果距離上次發通知已超過通知間隔\n    if ((now - lastNotify) > NOTIFY_GAP) {\n        // 記下這次發通知的時間\n        context.set('lastNotify', now);\n        // 從流程記憶讀出最新的溫濕度，沒有的話用空物件\n        const latest = flow.get('latest') || {};\n        // 取得現在的台灣時間，格式像 11:43:12\n        const timeStr = new Date().toLocaleTimeString('zh-TW', { hour12: false, timeZone: 'Asia/Taipei' });\n        // 組出通知文字：標題、距離、目前溫濕度、時間\n        notify = { payload: `【有人靠近實驗室入口】\\n距離：${distance} 公分\\n目前：溫度 ${latest.temp ?? '無資料'}°C、濕度 ${latest.hum ?? '無資料'}%\\n時間：${timeStr}` };\n    }\n    // 回傳兩個輸出：第一個寫入資料庫，第二個發 LINE\n    return [record, notify];\n}\n\n// 如果目前是靠近狀態，而且距離已經大於離開距離\nif (isNear && distance > LEAVE_LIMIT) {\n    // 記下已經離開，下次靠近才會再算一次事件\n    context.set('isNear', false);\n}\n\n// 其他情況不產生事件\nreturn null;",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 400,
+        "wires": [
+            [
+                "673366166f898561"
+            ],
+            [
+                "069d6c2a3b2adc7b"
+            ]
+        ]
+    },
+    {
+        "id": "673366166f898561",
+        "type": "sqlite",
+        "z": "658f66d55d64dd60",
+        "mydb": "efd6dbf50f1957ae",
+        "sqlquery": "prepared",
+        "sql": "INSERT INTO approach_log (time, distance) VALUES ($time, $distance)",
+        "name": "",
+        "x": 610,
+        "y": 400,
+        "wires": [
+            [
+                "a73513e01e251a3b"
+            ]
+        ]
+    },
+    {
+        "id": "e97929e537ff6074",
+        "type": "inject",
+        "z": "658f66d55d64dd60",
+        "name": "查詢 approach_log",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "SELECT * FROM approach_log ORDER BY id DESC LIMIT 5",
+        "payload": "",
+        "payloadType": "date",
+        "x": 170,
+        "y": 740,
+        "wires": [
+            [
+                "bb890e30d97f13f7"
+            ]
+        ]
+    },
+    {
+        "id": "bb890e30d97f13f7",
+        "type": "sqlite",
+        "z": "658f66d55d64dd60",
+        "mydb": "efd6dbf50f1957ae",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "",
+        "x": 510,
+        "y": 740,
+        "wires": [
+            [
+                "5533aee21ab8719c"
+            ]
+        ]
+    },
+    {
+        "id": "5533aee21ab8719c",
+        "type": "debug",
+        "z": "658f66d55d64dd60",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 780,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "853bd7cb018680ce",
+        "type": "inject",
+        "z": "658f66d55d64dd60",
+        "name": "清空 approach_log",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "DELETE FROM approach_log",
+        "payload": "",
+        "payloadType": "date",
+        "x": 170,
+        "y": 800,
+        "wires": [
+            [
+                "abd6cae375ca276c"
+            ]
+        ]
+    },
+    {
+        "id": "abd6cae375ca276c",
+        "type": "sqlite",
+        "z": "658f66d55d64dd60",
+        "mydb": "efd6dbf50f1957ae",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "",
+        "x": 510,
+        "y": 800,
+        "wires": [
+            [
+                "8e9f7d02dd2ad40e"
+            ]
+        ]
+    },
+    {
+        "id": "8e9f7d02dd2ad40e",
+        "type": "debug",
+        "z": "658f66d55d64dd60",
+        "name": "debug 6",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 780,
+        "y": 800,
+        "wires": []
+    },
+    {
+        "id": "2cf79fa879520b2e",
+        "type": "sqlite",
+        "z": "658f66d55d64dd60",
+        "mydb": "efd6dbf50f1957ae",
+        "sqlquery": "fixed",
+        "sql": "SELECT COUNT(*) AS n FROM approach_log",
+        "name": "查詢次數",
+        "x": 1000,
+        "y": 400,
+        "wires": [
+            [
+                "d786075e9e43f1db"
+            ]
+        ]
+    },
+    {
+        "id": "028cf62dbf78fda1",
+        "type": "ui-text",
+        "z": "658f66d55d64dd60",
+        "group": "a9019ca108bbb025",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "累計靠近次數",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1120,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "d786075e9e43f1db",
+        "type": "function",
+        "z": "658f66d55d64dd60",
+        "name": "取次數",
+        "func": "// 如果查詢結果是空的（沒有任何列），就不往下傳\nif (!msg.payload || msg.payload.length === 0) {\n    // 回傳 null，代表這筆到此為止\n    return null;\n}\n// 取出查詢結果的第一列，例如 { n: 4 } 或 { \"COUNT(*)\": 4 }\nconst row = msg.payload[0];\n// 不管欄位叫什麼名字，都取這一列的第一個值，也就是筆數\nmsg.payload = Object.values(row)[0];\n// 把筆數傳給後面的文字顯示節點\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1210,
+        "y": 400,
+        "wires": [
+            [
+                "028cf62dbf78fda1"
+            ]
+        ]
+    },
+    {
+        "id": "a73513e01e251a3b",
+        "type": "change",
+        "z": "658f66d55d64dd60",
+        "name": "清除參數",
+        "rules": [
+            {
+                "t": "delete",
+                "p": "params",
+                "pt": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 860,
+        "y": 400,
+        "wires": [
+            [
+                "2cf79fa879520b2e"
+            ]
+        ]
+    },
+    {
+        "id": "b27a673667374d73",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "localhost:1883",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "a9019ca108bbb025",
+        "type": "ui-group",
+        "name": "Group 1",
+        "page": "1b07fda20918607d",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default",
+        "tab": ""
+    },
+    {
+        "id": "efd6dbf50f1957ae",
+        "type": "sqlitedb",
+        "db": "/home/rpi5-14/workspace/unit11/campus.db",
+        "mode": "RWC",
+        "ext": false
+    },
+    {
+        "id": "1b07fda20918607d",
+        "type": "ui-page",
+        "name": "Page 1",
+        "ui": "ea97480819428f1d",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "947199608004261c",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "ea97480819428f1d",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "947199608004261c",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "4ace59d20b99c27b",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.33.0",
+            "node-red-node-sqlite": "3.0.0"
+        }
+    }
+]
